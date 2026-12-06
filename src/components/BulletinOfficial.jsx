@@ -28,9 +28,9 @@ const BulletinOfficial = forwardRef(({bulletin}, ref) => {
         </aside>
   
         <aside className="flex items-center flex-col">
-          <span className="font-bold text-xs">{bulletin?.school?.name}</span>
+          <span className="font-bold text-sm">{bulletin?.school?.name}</span>
           <span className="capitalize text-[7px] italic">{bulletin?.school?.motto}</span>
-          <Logo className="w-18" />
+          <img src={bulletin?.school?.logo} className="h-17 w-auto"/>
           <span className="font-semibold uppercase text-[9px]">{bulletin?.school?.code}</span>
           <span className="font-semibold uppercase text-center text-[9px]">BULLETIN SCOLAIRE DU {bulletin?.term?.name}</span>
           <span className="font-semibold text-[9px]">Année scolaire :  {bulletin?.academic_year?.name}</span>
