@@ -26,6 +26,7 @@ import MySchool from './pages/school/MySchool'
 import YearTransition from './pages/school/YearTransition'
 import MarkHistory from './pages/MarkHistory'
 import MarkProgress from './pages/school/MarkProgress'
+import Discipline from './pages/school/Discipline'
 import StudentPage from './pages/StudentPage'
 import EnrollmentStudent from './pages/EnrollmentStudent'
 import StudentIformations from './pages/StudentIformations'
@@ -83,6 +84,8 @@ function App() {
               {/* Direction (droit « Bulletins ») : toute l'école ; enseignant : ses classes (filtré par l'API) */}
               <Route path='mark-history' element={<RoleRoute allow={[...SCHOOL, 'teacher']}><MarkHistory /></RoleRoute>} />
               <Route path='mark-progress' element={<RoleRoute allow={SCHOOL} permission="bulletins"><MarkProgress /></RoleRoute>} />
+              {/* Discipline : surveillant, directeur, modérateurs avec le droit « Discipline » */}
+              <Route path='discipline' element={<RoleRoute allow={[...SCHOOL, 'supervisor']} permission="discipline"><Discipline /></RoleRoute>} />
 
               {/* École : élèves (consultation ; inscription avec le droit « élèves ») */}
               <Route path='students' element={<RoleRoute allow={SCHOOL}><StudentPage /></RoleRoute>} />

@@ -11,7 +11,7 @@ import TextInput from "../components/ui/TextInput";
 import { CtaNeon } from "../components/ui/ButtonsComponents";
 import LoadingSkeleton from "../components/LoadingSkeletoon";
 
-const ROLE_LABELS = { teacher: "enseignant(e)", moderator: "modérateur / modératrice", director: "chef d'établissement" };
+const ROLE_LABELS = { teacher: "enseignant(e)", moderator: "modérateur / modératrice", supervisor: "surveillant(e)", director: "chef d'établissement" };
 const rolesText = (roles = []) => roles.map((role) => ROLE_LABELS[role] ?? role).join(" et ");
 
 /**

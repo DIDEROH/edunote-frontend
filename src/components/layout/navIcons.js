@@ -1,6 +1,6 @@
 import {
   Award, BookMarked, CalendarArrowUp, CalendarRange, ChartSpline, ClipboardCheck, ClipboardPen, FileText,
-  GraduationCap, History, LayoutDashboard, Presentation, School, Settings, UserRound, Users,
+  GraduationCap, History, LayoutDashboard, Presentation, School, Settings, ShieldCheck, UserRound, Users,
 } from "lucide-react";
 
 /** Icône de chaque entrée du menu (constants/pages.js → `icon`) */
@@ -21,6 +21,7 @@ export const NAV_ICONS = {
   YearTransition: CalendarArrowUp,
   History,
   Progress: ClipboardCheck,
+  Discipline: ShieldCheck,
 };
 
 export const iconFor = (name) => NAV_ICONS[name] ?? LayoutDashboard;

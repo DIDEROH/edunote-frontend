@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
  * Menu selon le rôle :
  * - EduNote (admin) : validation des établissements, statistiques, catalogues communs ;
  * - école (directeur, modérateurs) : selon les droits accordés par le directeur ;
+ * - surveillant : discipline des élèves ;
  * - enseignant : saisie des notes.
  * `short` : libellé de la barre du bas (téléphone) quand `name` est trop long.
  */
@@ -44,6 +45,9 @@ export const useNavigationPages = () => {
         if (can('calendar')) {
             pages.push({ name: 'Calendrier', to: '/calendar', icon: 'Terms' });
         }
+        if (can('discipline')) {
+            pages.push({ name: 'Discipline', to: '/discipline', icon: 'Discipline' });
+        }
         if (can('bulletins')) {
             pages.push(
                 { name: 'Suivi de la saisie', short: 'Suivi', to: '/mark-progress', icon: 'Progress' },
@@ -57,6 +61,11 @@ export const useNavigationPages = () => {
                 { name: 'Mon établissement', short: 'Mon école', to: '/my-school', icon: 'Others' },
             );
         }
+    }
+
+    // Surveillant : discipline de tous les élèves de son établissement
+    if (has('supervisor') && can('discipline')) {
+        pages.push({ name: 'Discipline', to: '/discipline', icon: 'Discipline' });
     }
 
     if (has('teacher')) {

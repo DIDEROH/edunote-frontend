@@ -14,7 +14,10 @@ const ROLE_CHIPS = {
   director: { label: "Chef d'établissement", className: "bg-secondary/10 text-secondary" },
   moderator: { label: "Modérateur", className: "bg-warning/10 text-warning" },
   teacher: { label: "Enseignant", className: "bg-info/10 text-info" },
+  supervisor: { label: "Surveillant", className: "bg-accent/10 text-accent" },
 };
+
+const SUPERVISOR_HINT = "Saisit les absences, retards, consignes et exclusions de tous les élèves (une seule école)";
 
 const fullName = (user) => `${user?.last_name ?? ""} ${user?.first_name ?? ""}`.trim();
 
@@ -273,8 +276,10 @@ function RoleToggle({ checked, onChange, label, hint, disabled }) {
   );
 }
 
+const EMPTY_INVITE = { name: "", phone: "", teacher: true, moderator: false, supervisor: false, permissions: [] };
+
 function InviteModal({ open, onClose, isDirector, labels, onInvited }) {
-  const [form, setForm] = useState({ name: "", phone: "", teacher: true, moderator: false, permissions: [] });
+  const [form, setForm] = useState(EMPTY_INVITE);
   const [result, setResult] = useState(null);
   const [sending, setSending] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -282,13 +287,13 @@ function InviteModal({ open, onClose, isDirector, labels, onInvited }) {
   const close = () => {
     setResult(null);
     setCopied(false);
-    setForm({ name: "", phone: "", teacher: true, moderator: false, permissions: [] });
+    setForm(EMPTY_INVITE);
     onClose();
   };
 
   const submit = async (event) => {
     event.preventDefault();
-    const roles = [form.teacher && "teacher", form.moderator && "moderator"].filter(Boolean);
+    const roles = [form.teacher && "teacher", form.supervisor && "supervisor", form.moderator && "moderator"].filter(Boolean);
     if (!roles.length) {
       toast.error("Choisissez au moins un rôle.");
       return;
@@ -362,6 +367,8 @@ function InviteModal({ open, onClose, isDirector, labels, onInvited }) {
             <span className="text-xs font-medium text-base-content/60">Rôles</span>
             <RoleToggle checked={form.teacher} onChange={(teacher) => setForm({ ...form, teacher })}
               label="Enseignant" hint="Saisit les notes des classes et matières qui lui sont affectées" />
+            <RoleToggle checked={form.supervisor} onChange={(supervisor) => setForm({ ...form, supervisor })}
+              label="Surveillant" hint={SUPERVISOR_HINT} />
             <RoleToggle checked={form.moderator} disabled={!isDirector} onChange={(moderator) => setForm({ ...form, moderator })}
               label="Modérateur" hint={isDirector ? "Vous aide à gérer l'établissement, avec les droits que vous choisissez" : "Seul le chef d'établissement nomme des modérateurs"} />
           </div>
@@ -387,11 +394,12 @@ function EditRolesModal({ member, isDirector, canStaff, labels, onClose, onSaved
   const isMemberDirector = member.roles.includes("director");
   const [teacher, setTeacher] = useState(member.roles.includes("teacher"));
   const [moderator, setModerator] = useState(member.roles.includes("moderator"));
+  const [supervisor, setSupervisor] = useState(member.roles.includes("supervisor"));
   const [permissions, setPermissions] = useState(member.permissions ?? []);
   const [saving, setSaving] = useState(false);
 
   const save = async () => {
-    const roles = [teacher && "teacher", moderator && "moderator"].filter(Boolean);
+    const roles = [teacher && "teacher", supervisor && "supervisor", moderator && "moderator"].filter(Boolean);
     setSaving(true);
     try {
       await api.put(`/school/members/${member.user.id}`, { roles, permissions: moderator ? permissions : [] });
@@ -418,6 +426,11 @@ function EditRolesModal({ member, isDirector, canStaff, labels, onClose, onSaved
       <div className="space-y-2">
         <RoleToggle checked={teacher} disabled={!canStaff} onChange={setTeacher}
           label="Enseignant" hint="Retirer ce rôle libère ses classes de l'année en cours" />
+        {/* Le chef d'établissement a déjà accès à la discipline */}
+        {!isMemberDirector && (
+          <RoleToggle checked={supervisor} disabled={!canStaff} onChange={setSupervisor}
+            label="Surveillant" hint={SUPERVISOR_HINT} />
+        )}
         {!isMemberDirector && (
           <RoleToggle checked={moderator} disabled={!isDirector} onChange={setModerator}
             label="Modérateur" hint={isDirector ? "Aide à la gestion de l'établissement" : "Seul le chef d'établissement nomme des modérateurs"} />

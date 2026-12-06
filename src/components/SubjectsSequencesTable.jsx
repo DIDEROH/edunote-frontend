@@ -15,8 +15,10 @@ export default function SubjectsSequencesTable({ data, subjects, style }) {
         <thead>
           <tr>
             <th className={style}>MATIÈRES</th>
+            {/* Sur le bulletin, les séquences du trimestre s'appellent « Note 1 », « Note 2 »
+                (dans l'ordre du trimestre), quel que soit leur nom dans l'application */}
             {
-                sequences?.map((seq, index) => <th key={index} className={style}>{seq?.sequence_name}</th>)
+                sequences?.map((seq, index) => <th key={seq?.sequence_id ?? index} className={style}>Note {index + 1}</th>)
             }
             <th className={style}>N/20</th>
             <th className={style}>Coef</th>

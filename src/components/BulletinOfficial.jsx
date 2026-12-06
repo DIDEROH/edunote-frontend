@@ -121,6 +121,9 @@ const BulletinOfficial = forwardRef(({bulletin}, ref) => {
               rang: bulletin?.rank,
               cote: bulletin?.global_appreciation?.cote,
               finalAppreciation: bulletin?.global_appreciation?.appreciation,
+              // Bas du bulletin : discipline (surveillant) et appréciation automatique du travail
+              discipline: bulletin?.discipline,
+              workAppreciation: bulletin?.work_appreciation,
               StudentName: `${bulletin?.student?.first_name ?? ""} ${bulletin?.student?.last_name ?? ""}`.trim()
            }}
         />

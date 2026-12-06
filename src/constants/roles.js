@@ -11,6 +11,10 @@ export const ROLE_CONFIG = {
     label: "Enseignant",
     dot: "bg-info",
   },
+  SUPERVISOR: {
+    label: "Surveillant",
+    dot: "bg-accent",
+  },
   DIRECTOR: {
     label: "Chef d'établissement",
     dot: "bg-secondary",

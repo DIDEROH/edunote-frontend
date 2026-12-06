@@ -133,7 +133,13 @@ export default function CommandPalette({ open, onClose, pages }) {
           key: `member-${member.user.id}`,
           to: "/staff",
           title: `${member.user.last_name ?? ""} ${member.user.first_name ?? ""}`.trim(),
-          subtitle: [member.roles?.includes("director") ? "Chef d'établissement" : member.roles?.includes("moderator") ? "Modérateur" : "Enseignant", member.user.phone].filter(Boolean).join(" · "),
+          subtitle: [
+            member.roles?.includes("director") ? "Chef d'établissement"
+              : member.roles?.includes("moderator") ? "Modérateur"
+              : member.roles?.includes("supervisor") && !member.roles?.includes("teacher") ? "Surveillant"
+              : "Enseignant",
+            member.user.phone,
+          ].filter(Boolean).join(" · "),
           icon: UserRound,
         })),
       });

@@ -151,9 +151,14 @@ export const AuthProvider = ({ children }) => {
         // École gérée (directeur / modérateur), avec son statut de validation
         school: user?.school ?? null,
         isSchoolDirector: Boolean(user?.is_school_director),
-        // Droits de gestion dans l'école : tous pour le directeur, ceux accordés au modérateur
+        // École où la personne est surveillant (une seule)
+        supervisedSchool: user?.supervised_school ?? null,
+        // Droits de gestion dans l'école : tous pour le directeur, ceux accordés au modérateur.
+        // « discipline » : aussi le surveillant (calculé par l'API, can_manage_discipline)
         permissions: user?.permissions ?? [],
-        can: (permission) => Boolean(user?.permissions?.includes(permission)),
+        can: (permission) => permission === "discipline"
+          ? Boolean(user?.can_manage_discipline)
+          : Boolean(user?.permissions?.includes(permission)),
       }}
     >
       {children}
